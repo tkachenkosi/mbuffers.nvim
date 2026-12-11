@@ -139,7 +139,8 @@ local function get_open_buffers()
 		max_len_buffer = 0   -- ВАЖНО самая длинная строка в списке путей.
     local current_buf = vim.api.nvim_get_current_buf()
     local previous_buf = vim.fn.bufnr("#")
-		local root_dir = vim.fn.getcwd() .. "/"
+		-- local root_dir = vim.fn.getcwd() .. "/"
+		local root_dir = vim.uv.cwd() .. "/"
 
     for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 				-- if vim.fn.buflisted(buf) == 1 and vim.api.nvim_buf_is_valid(buf) and vim.api.nvim_buf_get_name(buf) ~= "" then
@@ -264,7 +265,8 @@ local function create_main_window()
 end
 
 local function get_dir_project()
-	local dir_progect = string.gsub(vim.fn.getcwd(), config.home_dir, "~", 1)
+	-- local dir_progect = string.gsub(vim.fn.getcwd(), config.home_dir, "~", 1)
+	local dir_progect = string.gsub(vim.uv.cwd(), config.home_dir, "~", 1)
 	max_len_buffer = math.max(max_len_buffer, string.len(dir_progect) - 6)
 	return " " .. dir_progect .. "/* "
 end
