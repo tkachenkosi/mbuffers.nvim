@@ -144,31 +144,32 @@ local function get_open_buffers()
 
     for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 				-- if vim.fn.buflisted(buf) == 1 and vim.api.nvim_buf_is_valid(buf) and vim.api.nvim_buf_get_name(buf) ~= "" then
-				if vim.api.nvim_get_option_value("buflisted", {buf = buf}) and vim.api.nvim_buf_is_valid(buf) and vim.api.nvim_buf_get_name(buf) ~= "" and vim.api.nvim_get_option_value("filetype", {buf = buf}) ~= "directory" then
-            local file_name = string.gsub(string.gsub(vim.api.nvim_buf_get_name(buf), root_dir, "", 1), config.home_dir, "", 1)
+				-- if vim.api.nvim_get_option_value("buflisted", {buf = buf}) and vim.api.nvim_buf_is_valid(buf) and vim.api.nvim_buf_get_name(buf) ~= "" and vim.api.nvim_get_option_value("filetype", {buf = buf}) ~= "directory" then
+				if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted and vim.api.nvim_buf_get_name(buf) ~= ""	and vim.bo[buf].filetype ~= "directory" then
 
-            local buf_number = vim.api.nvim_buf_get_number(buf) -- Номер буфера
-						-- local is_modified = vim.api.nvim_buf_get_option(buf, "modified")
-						local is_modified = vim.bo[buf].modified
-						max_len_buffer = math.max(max_len_buffer, string.len(file_name))
+					local file_name = string.gsub(string.gsub(vim.api.nvim_buf_get_name(buf), root_dir, "", 1), config.home_dir, "", 1)
+					local buf_number = vim.api.nvim_buf_get_number(buf) -- Номер буфера
+					-- local is_modified = vim.api.nvim_buf_get_option(buf, "modified")
+					local is_modified = vim.bo[buf].modified
+					max_len_buffer = math.max(max_len_buffer, string.len(file_name))
 
-            local attributes = {}
-            if buf == current_buf then
-                table.insert(attributes, "%")
-            end
-            if buf == previous_buf then
-                table.insert(attributes, "#")
-            end
-            if #attributes == 0 then
-                table.insert(attributes, " ")
-						end
-						if is_modified then
-                table.insert(attributes, "+")
-						else
-                table.insert(attributes, " ")
-						end
+					local attributes = {}
+					if buf == current_buf then
+						table.insert(attributes, "%")
+					end
+					if buf == previous_buf then
+						table.insert(attributes, "#")
+					end
+					if #attributes == 0 then
+						table.insert(attributes, " ")
+					end
+					if is_modified then
+						table.insert(attributes, "+")
+					else
+						table.insert(attributes, " ")
+					end
 
-            table.insert(original_lines, string.format(" %3d %s %s", buf_number, table.concat(attributes, ""), file_name))
+					table.insert(original_lines, string.format(" %3d %s %s", buf_number, table.concat(attributes, ""), file_name))
         end
     end
 end
